@@ -8,14 +8,33 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var selectedTab = "Home"
+    
+    init() {
+        let appearance = UITabBarAppearance()
+        appearance.stackedLayoutAppearance.selected.iconColor = .green
+        appearance.stackedLayoutAppearance.selected.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.label]
+        UITabBar.appearance().scrollEdgeAppearance = appearance
+    }
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+            TabView(selection: $selectedTab) {
+                HomeView().tag("Home")
+                    .tabItem {
+                        Image(systemName: "house")
+                        Text("Home")
+                    }
+                
+                HistoryView().tag("Chart")
+                    .tabItem {
+                        Image(systemName: "chart.line.downtrend.xyaxis")
+                        Text("History")
+                        
+                    }
+            }
+            
+        }.padding()
     }
 }
 

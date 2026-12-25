@@ -1,0 +1,69 @@
+//
+//  HomeView.swift
+//  FitnessApp
+//
+//  Created by Lakshya Tiwari on 25/12/26.
+//
+
+import SwiftUI
+
+struct HomeView: View {
+    @State var calories: Int = 123
+    @State var active: Int = 52
+    @State var stand: Int = 8
+
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack {
+                Text("Welcome")
+                    .font(.largeTitle)
+                    .padding()
+                HStack {
+                    Spacer()
+                    VStack {
+                        VStack(alignment: .leading,spacing: 8) {
+                          Text("Calories")
+                                .font(.callout)
+                                .bold()
+                                .foregroundStyle(.red)
+                            Text("123 cal")
+                                .bold()
+                        }.padding(.bottom)
+                        
+                        VStack(alignment: .leading,spacing: 8) {
+                           Text("Active")
+                                .font(.callout)
+                                .bold()
+                                .foregroundStyle(.green)
+                            Text("52 Mins")
+                                .bold()
+                        }.padding(.bottom)
+                        
+                        VStack(alignment: .leading,spacing: 8) {
+                           Text("Stand")
+                                .font(.callout)
+                                .bold()
+                                .foregroundStyle(.green)
+                            Text("8 hours")
+                                .bold()
+                        }.padding(.bottom)
+                        
+                    }
+                    Spacer()
+                    
+                    ZStack {
+                        ProgressCircleView(progress: $calories, goal: 600, color: .red)
+                        ProgressCircleView(progress: $active, goal: 60, color: .green)
+                            .padding(.all,20)
+                        ProgressCircleView(progress: $stand, goal: 12, color: .blue)
+                            .padding(.all,40)
+                    }
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    HomeView()
+}
